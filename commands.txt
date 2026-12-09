@@ -1,0 +1,6 @@
+git clone https://github.com/azamat-t-28/vending_machine.git VendingMachine
+git status
+git branch
+git switch -c home_work_25
+git add commands.txt
+git status
