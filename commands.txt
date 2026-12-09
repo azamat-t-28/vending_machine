@@ -4,3 +4,5 @@ git branch
 git switch -c home_work_25
 git add commands.txt
 git status
+git commit -m "Added file commands.txt"
+git log --oneline

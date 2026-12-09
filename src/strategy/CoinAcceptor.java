@@ -1,4 +1,4 @@
-package model;
+package strategy;
 
 public class CoinAcceptor {
     private int amount;
