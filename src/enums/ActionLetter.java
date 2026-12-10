@@ -6,7 +6,8 @@ public enum ActionLetter {
     D("d"),
     E("e"),
     F("f"),
-    G("g");
+    G("g"),
+    S("s");
 
     private String value;
 

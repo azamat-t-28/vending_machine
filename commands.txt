@@ -18,3 +18,8 @@ git add src
 git status
 git add commands.txt
 git commit -m "Strategy is full done"
+git status
+git add src
+git add commands.txt
+git commit -m "Made choose acceptor, and update pay methods"
+git push

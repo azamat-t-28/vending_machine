@@ -14,6 +14,9 @@ public class AppRunner {
     private final UniversalArray<Product> products = new UniversalArrayImpl<>();
 
     private Acceptor acceptor;
+    private CoinAcceptor coinAcceptor = new CoinAcceptor(0);
+    private CardAcceptor cardAcceptor = new CardAcceptor(0);
+    private CashAcceptor cashAcceptor = new CashAcceptor(0);
 
     private static boolean isExit = false;
 
@@ -63,8 +66,13 @@ public class AppRunner {
     private void chooseAction(UniversalArray<Product> products) {
         print(" a - Пополнить баланс");
         showActions(products);
+        print(" s - Поменять способ оплаты");
         print(" h - Выйти");
         String action = fromConsole().substring(0, 1);
+        if("s".equalsIgnoreCase(action)){
+            acceptor.setStrategy(chooseAcceptorStrategy());
+            return;
+        }
         if ("a".equalsIgnoreCase(action)) {
             acceptor.topUp();
             return;
@@ -99,16 +107,16 @@ public class AppRunner {
         switch (choice) {
             case "1":
                 System.out.println("\nВыбран способ оплаты монетами!\n");
-                return new CoinAcceptor(100);
+                return coinAcceptor;
             case "2":
                 System.out.println("\nВыбран способ оплаты банковской картой!\n");
-                return new CardAcceptor(0);
+                return cardAcceptor;
             case "3":
                 System.out.println("\nВыбран способ оплаты купюрами!\n");
-                return new CashAcceptor(0);
+                return cashAcceptor;
             default:
                 System.out.println("\nАвтоматически выбран способ оплаты монетами!\n");
-                return new CoinAcceptor(100);
+                return coinAcceptor;
         }
     }
 
