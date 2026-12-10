@@ -6,3 +6,13 @@ git add commands.txt
 git status
 git commit -m "Added file commands.txt"
 git log --oneline
+
+git status
+git add src
+git add commands.txt
+git commit -m "Used pattern strategy for task Acceptor"
+git status
+git push --set-upstream origin home_work_25
+git status
+git add src
+git status
