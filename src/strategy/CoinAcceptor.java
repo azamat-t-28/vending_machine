@@ -1,7 +1,5 @@
 package strategy;
 
-import java.util.Scanner;
-
 public class CoinAcceptor implements AcceptorStrategy{
     private int amount;
 
@@ -21,7 +19,7 @@ public class CoinAcceptor implements AcceptorStrategy{
     public void topUp() {
 
         amount += 10;
-        System.out.println("Успешное пополнение баланса на +10 монет!");
+        System.out.println("Успешное пополнение баланса на +10 монет!\n");
     }
 
     @Override
@@ -32,7 +30,7 @@ public class CoinAcceptor implements AcceptorStrategy{
             return true;
         }
 
-        System.out.println("Недостаточно средств! Баланс: " + amount);
+        System.out.println("Недостаточно средств! Баланс: " + amount + "\n");
         return false;
     }
 }

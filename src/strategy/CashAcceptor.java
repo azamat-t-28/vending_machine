@@ -28,12 +28,12 @@ public class CashAcceptor implements AcceptorStrategy{
             scanner.nextLine();
             if (cash > 0) {
                 this.amount += cash;
-                System.out.println("Оплата подтверждена. Баланс пополнен на " + cash);
+                System.out.println("Оплата подтверждена. Баланс пополнен на " + cash + "\n");
             } else {
-                System.out.println("Сумма должна быть больше нуля.");
+                System.out.println("Сумма должна быть больше нуля.\n");
             }
         } else {
-            System.out.println("Введите корректное число.");
+            System.out.println("Введите корректное число.\n");
             scanner.nextLine();
         }
     }
@@ -46,7 +46,7 @@ public class CashAcceptor implements AcceptorStrategy{
             return true;
         }
 
-        System.out.println("Недостаточно средств! Баланс: " + amount);
+        System.out.println("Недостаточно средств! Баланс: " + amount + "\n");
         return false;
     }
 }

@@ -1,5 +1,8 @@
 import enums.ActionLetter;
 import model.*;
+import strategy.AcceptorStrategy;
+import strategy.CardAcceptor;
+import strategy.CashAcceptor;
 import strategy.CoinAcceptor;
 import util.UniversalArray;
 import util.UniversalArrayImpl;
@@ -10,11 +13,12 @@ public class AppRunner {
 
     private final UniversalArray<Product> products = new UniversalArrayImpl<>();
 
-    private final CoinAcceptor coinAcceptor;
+    private Acceptor acceptor;
 
     private static boolean isExit = false;
 
     private AppRunner() {
+
         products.addAll(new Product[]{
                 new Water(ActionLetter.B, 20),
                 new CocaCola(ActionLetter.C, 50),
@@ -23,11 +27,12 @@ public class AppRunner {
                 new Mars(ActionLetter.F, 80),
                 new Pistachios(ActionLetter.G, 130)
         });
-        coinAcceptor = new CoinAcceptor(100);
     }
 
     public static void run() {
         AppRunner app = new AppRunner();
+        app.acceptor = new Acceptor(app.chooseAcceptorStrategy());
+
         while (!isExit) {
             app.startSimulation();
         }
@@ -37,7 +42,7 @@ public class AppRunner {
         print("В автомате доступны:");
         showProducts(products);
 
-        print("Монет на сумму: " + coinAcceptor.getAmount());
+        print("Баланс: " + acceptor.getAmount());
 
         UniversalArray<Product> allowProducts = new UniversalArrayImpl<>();
         allowProducts.addAll(getAllowedProducts().toArray());
@@ -48,7 +53,7 @@ public class AppRunner {
     private UniversalArray<Product> getAllowedProducts() {
         UniversalArray<Product> allowProducts = new UniversalArrayImpl<>();
         for (int i = 0; i < products.size(); i++) {
-            if (coinAcceptor.getAmount() >= products.get(i).getPrice()) {
+            if (acceptor.getAmount() >= products.get(i).getPrice()) {
                 allowProducts.add(products.get(i));
             }
         }
@@ -61,15 +66,15 @@ public class AppRunner {
         print(" h - Выйти");
         String action = fromConsole().substring(0, 1);
         if ("a".equalsIgnoreCase(action)) {
-            coinAcceptor.setAmount(coinAcceptor.getAmount() + 10);
-            print("Вы пополнили баланс на 10");
+            acceptor.topUp();
             return;
         }
         try {
             for (int i = 0; i < products.size(); i++) {
                 if (products.get(i).getActionLetter().equals(ActionLetter.valueOf(action.toUpperCase()))) {
-                    coinAcceptor.setAmount(coinAcceptor.getAmount() - products.get(i).getPrice());
-                    print("Вы купили " + products.get(i).getName());
+                    if(acceptor.pay(products.get(i).getPrice())){
+                        System.out.println("Куплено: " + products.get(i).getName() + "\n");
+                    }
                     break;
                 }
             }
@@ -81,8 +86,30 @@ public class AppRunner {
                 chooseAction(products);
             }
         }
+    }
 
+    private AcceptorStrategy chooseAcceptorStrategy() {
 
+        print("\nВыберите способ оплаты:");
+        print("1 - Монеты");
+        print("2 - Банковская карта");
+        print("3 - Купюры");
+
+        String choice = fromConsole().trim();
+        switch (choice) {
+            case "1":
+                System.out.println("\nВыбран способ оплаты монетами!\n");
+                return new CoinAcceptor(100);
+            case "2":
+                System.out.println("\nВыбран способ оплаты банковской картой!\n");
+                return new CardAcceptor(0);
+            case "3":
+                System.out.println("\nВыбран способ оплаты купюрами!\n");
+                return new CashAcceptor(0);
+            default:
+                System.out.println("\nАвтоматически выбран способ оплаты монетами!\n");
+                return new CoinAcceptor(100);
+        }
     }
 
     private void showActions(UniversalArray<Product> products) {

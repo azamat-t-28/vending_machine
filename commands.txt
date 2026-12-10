@@ -16,3 +16,5 @@ git push --set-upstream origin home_work_25
 git status
 git add src
 git status
+git add commands.txt
+git commit -m "Strategy is full done"
