@@ -23,3 +23,14 @@ git add src
 git add commands.txt
 git commit -m "Made choose acceptor, and update pay methods"
 git push
+git status
+git add src
+git add commands.txt
+git commit -m "Fix choose acceptor, every iteration show choose method"
+git push
+git switch main
+git merge home_work_25
+git push
+
+git commit --amend -m "Fix choose acceptor, every iteration show choose method"
+git push --force-with-lease
